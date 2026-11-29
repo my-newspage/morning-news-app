@@ -65,8 +65,11 @@ def fashion_articles():
     except Exception as exc:
         print(f'Fashion source error FASHIONSNAP: {exc}')
     # Additional editorial feeds, with links to each publisher's own article.
+    # Mastered limits the main feed to 10 items; keep a bounded three-page window.
     for source, url in [('HYPEBEAST Japan','https://hypebeast.com/jp/feed'),
-                        ('Mastered','https://mastered.jp/feed/')]:
+                        ('Mastered','https://mastered.jp/feed/'),
+                        ('Mastered','https://mastered.jp/feed/?paged=2'),
+                        ('Mastered','https://mastered.jp/feed/?paged=3')]:
         try:
             items = ET.fromstring(get(url)).findall('./channel/item')
             for item in items[:80]:
@@ -81,14 +84,20 @@ def fashion_articles():
                 if published > NOW + dt.timedelta(hours=1) or NOW-published > dt.timedelta(days=7):
                     continue
                 description = html.unescape(item.findtext('description') or '')
-                summary = re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', description)).strip()[:180]
+                body = html.unescape(item.findtext('{http://purl.org/rss/1.0/modules/content/}encoded') or '') if source == 'Mastered' else ''
+                details = re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', body or description)).strip()
+                summary = details[:180]
                 media = item.find('{http://search.yahoo.com/mrss/}content')
                 enclosure = item.find('enclosure')
-                match = re.search(r'<img[^>]+src="([^"]+)',description)
+                match = re.search(r'<img[^>]+\ssrc="(https://[^"]+)', body or description)
                 image = (media.get('url') if media is not None else '') or (enclosure.get('url') if enclosure is not None else '') or (match.group(1) if match else '')
-                found.append(make_fashion(title,link,source,published,image,summary))
+                if not image:
+                    continue
+                article = make_fashion(title, link, source, published, html.unescape(image), summary)
+                article['_details'] = details[:650]
+                found.append(article)
         except Exception as exc:
-            print(f'Fashion source error {source}: {exc}')
+            print(f'Fashion source error {source} ({url}): {exc}')
     return sorted(found, key=lambda a: a['published'], reverse=True)
 
 def make_fashion(title, url, source, published, image, summary):
@@ -151,24 +160,50 @@ def parse(item, category, pattern):
         'impact': '価格・発売日・販売店・在庫はリンク先の公式情報で確認してください。' if category == 'ファッション' else '詳細は出典で確認してください。',
     }
 
+
+FASHION_LANES = [
+    ('靴', 2, r'スニーカー|シューズ|靴|ローファー|ブーツ|サンダル|モックシューズ|オールスター|\bSneakers?\b'),
+    ('小物', 1, r'バッグ|財布|ウォレット|腕時計|帽子|キャップ|ニット帽|ビーニー|Beanie|眼鏡|サングラス|アイウェア|ネックレス|指輪'),
+    ('服', 1, r'ジャケット|ニット|スウェット|シャツ|コート|パンツ|Tシャツ')]
+FASHION_PROFILE = re.compile(r'香水|パフューム|フレグランス|コスメ|インタビュー|愛用品|私物|着こなし|スナップ|ピックアップトラック|ランドローバー|自動車|バイク|映画', re.I)
+FASHION_GENERIC_PRODUCT = re.compile(r'アイテム|ラインアップ|コレクション|ラインナップ|新作|別注|新色', re.I)
+FASHION_RELEASE = re.compile(r'発売|販売|新作|新登場|登場|新色|コラボ|別注|ローンチ|限定|再販|値下げ|セール', re.I)
+
+def fashion_lane(article):
+    title = article['title']
+    details = article.get('_details') or article.get('summary', '')
+    if FASHION_PROFILE.search(title) or EXCLUDE.search(title):
+        return None
+    if not FASHION_RELEASE.search(title + ' ' + details):
+        return None
+    # Consult the body only for a product-news headline that leaves the item unnamed.
+    for text in (title, details if FASHION_GENERIC_PRODUCT.search(title) else ''):
+        # Avoid misreading a knit cap as general knitwear.
+        for lane, _, pattern in FASHION_LANES:
+            if re.search(pattern, text, re.I):
+                return lane
+    return None
+
 try:
     old = json.loads(PATH.read_text(encoding='utf-8')).get('articles', [])
 except (FileNotFoundError, ValueError):
     old = []
 seen = {a['id'] for a in old if a.get('date') != NOW.date().isoformat()}
+seen_fashion_urls = {a.get('url', '').rstrip('/') for a in old
+                     if a.get('category') == 'ファッション' and a.get('date') != NOW.date().isoformat()}
 new = []
 fashion = fashion_articles()
-for lane, quota, pattern in [
-    ('靴', 2, r'スニーカー|シューズ|靴|ローファー|MOC|ニューバランス|ミズノ|Vans|コンバース|HOKA'),
-    ('小物', 1, r'バッグ|財布|ウォレット|腕時計|帽子|キャップ|眼鏡|サングラス'),
-    ('服', 1, r'ジャケット|ニット|スウェット|シャツ|コート|パンツ|Tシャツ')]:
+for lane, quota, _ in FASHION_LANES:
     count = 0
     for article in fashion:
-        if article['id'] in seen or not re.search(pattern, article['title'], re.I):
+        if (article['id'] in seen or article['url'].rstrip('/') in seen_fashion_urls
+                or fashion_lane(article) != lane):
             continue
+        article = {key: value for key, value in article.items() if key != '_details'}
         new.append(article)
         article_summary(article)
         seen.add(article['id'])
+        seen_fashion_urls.add(article['url'].rstrip('/'))
         count += 1
         if count >= quota:
             break
@@ -200,3 +235,4 @@ if dt.date(2026, 11, 20) <= NOW.date() <= dt.date(2026, 11, 26):
 PATH.write_text(json.dumps({'updated_at': NOW.strftime('%Y-%m-%d %H:%M'), 'articles': articles,
                             'sales': sales, 'today_count': len(new)}, ensure_ascii=False, indent=2), encoding='utf-8')
 print(f'Added {len(new)} articles; fashion {sum(a["category"] == "ファッション" for a in new)}')
+
