@@ -1,6 +1,131 @@
 {
-  "updated_at": "2026-11-29 09:47",
+  "updated_at": "2026-11-30 09:48",
   "articles": [
+    {
+      "id": "50b5d56412fbcd71fc",
+      "date": "2026-11-30",
+      "category": "ファッション",
+      "title": "ティンバーランド × エメ レオン ドレ、6インチブーツが代官山で先行発売",
+      "summary": "11月29日、ティンバーランド代官山で先行発売。防水仕様のメンズ6インチブーツをウィートと黒の2色で展開。税込42,900円。",
+      "url": "https://www.timberland.co.jp/news-261129_aime-leon-dore.html",
+      "image": "https://timberland.vfjapan.jp/news/2026/11_November/26_AimeLD/p1.webp",
+      "source": "Timberland Japan",
+      "published": "2026-11-29 00:00",
+      "impact": "発売日・価格・在庫はブランドの案内をご確認ください。"
+    },
+    {
+      "id": "2750b2322c25024796",
+      "date": "2026-11-30",
+      "category": "ファッション",
+      "title": "VANS「オールドスクール 36 パール」にブラックの新作",
+      "summary": "11月27日発売。黒のキャンバスとスエードにパール調スタッズを配した「PREMIUM オールドスクール 36」。公式価格は税込15,950円。",
+      "url": "https://www.vans.co.jp/p/premium_%E3%82%AA%E3%83%BC%E3%83%AB%E3%83%89%E3%82%B9%E3%82%AF%E3%83%BC%E3%83%AB_36_%E3%83%91%E3%83%BC%E3%83%AB/VN000ZB8BPR1.html",
+      "image": "https://www.kickslab.com/cdn/shop/files/vn000zb8bpr-01.webp?crop=center&height=1200&v=1795474946&width=1200",
+      "source": "VANS Japan",
+      "published": "2026-11-27",
+      "impact": "発売日・価格・在庫はブランドの案内をご確認ください。"
+    },
+    {
+      "id": "b4e04281e1d7925615",
+      "date": "2026-11-30",
+      "category": "ファッション",
+      "title": "A.P.C. x GREGORY の第2弾はブラックデニム仕様のバックパックと新作 PONY BAG",
+      "summary": "ジャン・トゥイトゥ（Jean Touitou）率いる〈A.P.C.（アー・ペー・セー）〉とアメリカ発のブランド〈GREGORY（グレゴリー）〉が、日本限定となるコラボレーション第2弾を発表した。今回はアーバンハイキングをコンセプトとし、〈GREGORY〉が登山用バックパックで培ってきた機能性をベースに〈A.P.C.〉らしいブラックデニムのディテールを組み合わ",
+      "url": "https://hypebeast.com/jp/2026/11/a-p-c-gregory-collaboration-vol-2-new-pony-bag-info",
+      "image": "https://image-cdn.hypb.st/https%3A%2F%2Fjp.hypebeast.com%2Ffiles%2F2026%2F11%2F27%2Fa-p-c-gregory-collaboration-vol-2-new-pony-bag-info00.jpg?w=800&cbr=1&q=90&fit=max",
+      "source": "HYPEBEAST Japan",
+      "published": "2026-11-27 17:09",
+      "impact": "価格・発売日・在庫は元記事とブランド公式情報で確認してください。"
+    },
+    {
+      "id": "c187b29e04b442e535",
+      "date": "2026-11-30",
+      "category": "ファッション",
+      "title": "スターバックス × ビームス、黒の本革ジャケットなど全12型",
+      "summary": "11月27日発売。黒の本革ジャケットは税込99,000円。スウェットやシルバー925のリングも展開し、ビームス ライフ 横浜などで取り扱い。",
+      "url": "https://www.beams.co.jp/company/information/pressrelease/284",
+      "image": "https://cdn.beams.co.jp/img/goods/11189591202/S2/11189591202_C_1.jpg",
+      "source": "BEAMS",
+      "published": "2026-11-24 10:30",
+      "impact": "発売日・価格・在庫はブランドの案内をご確認ください。"
+    },
+    {
+      "id": "df8b214a5067762d63",
+      "date": "2026-11-30",
+      "category": "金融市場",
+      "title": "韓国株、大幅続伸で始まる SKハイニックスが一時7%高 - 日本経済新聞",
+      "summary": "韓国株、大幅続伸で始まる SKハイニックスが一時7%高 日本経済新聞",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5RZnBqX21fWU45RXlndDZHeE5VSEV6RlNhZTJHcHZZNVpZWV9ZZWpGVW5NTDB5azRvUjNDVFZZN2JjdDhlaFhzaUZLcnlqeE52OThuekFYYTAwUi1JUTZTNE11QzMxbnlFTmFadQ?oc=5",
+      "source": "日本経済新聞",
+      "published": "2026-11-30 09:31",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "dc640a14cf5bb3e07a",
+      "date": "2026-11-30",
+      "category": "金融市場",
+      "title": "日経平均株価続伸、一時900円高 米AI半導体株高で - 日本経済新聞",
+      "summary": "日経平均株価続伸、一時900円高 米AI半導体株高で 日本経済新聞",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBYS2l4Q2w2MWd0ZDBfTlRDSUpNR00wLVpYTTZwQjU1X2xHczA2ZTQybzFuOG93cmxTZk1NdTBuVC02bHJzTlRwZGJCMXUtUVlmNk1ueU9OSWhPNkFhcTM3Ry1JRHhCZV81TTkxRQ?oc=5",
+      "source": "日本経済新聞",
+      "published": "2026-11-30 09:05",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "b09b7ddfd40c61947c",
+      "date": "2026-11-30",
+      "category": "世界情勢",
+      "title": "アルバニアで週末に反政府デモ、一部が首相府突入試みる - Reuters",
+      "summary": "アルバニアで週末に反政府デモ、一部が首相府突入試みる Reuters",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNVmhGdzRTcnExSktQQzBHYXFnM25JaWtBUnFXN1Mxbi1uWEpud3dIVGdueHpKQUNEM21keVpnN2I4VVZxYlNMUkR4a3JZRlptOWk5WnBRUkNBd19BSU5FUjNKb3diR2MxbF96XzlrTUY3aWRJSFI4cWtGRFBmTjEzdm5YNEg?oc=5",
+      "source": "Reuters",
+      "published": "2026-11-30 09:38",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "ac9a8826ca593a9f1f",
+      "date": "2026-11-30",
+      "category": "世界情勢",
+      "title": "12月1日にロシアとの全検問所閉鎖のエストニア、越境客頼みの地元経済と両国住民の絆に痛手 - Reuters",
+      "summary": "12月1日にロシアとの全検問所閉鎖のエストニア、越境客頼みの地元経済と両国住民の絆に痛手 Reuters",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBadTh0YWFwX2djOTFFSHZLR0tTN0hJeTJoNHlXWWpLN0N4TVY0R3hBeTVBaVlGWmtvSjVqMWVfOWgwN1JqQXdiMkxyYnlmQzlSTGQ1Ym1mb051a1NrVFk3T2IxUFB2Sk9RdFF1WV9PeUNSQzh5aGZsRVBMU0psdw?oc=5",
+      "source": "Reuters",
+      "published": "2026-11-30 09:34",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "16c34c0c1fe8466dfa",
+      "date": "2026-11-30",
+      "category": "不動産",
+      "title": "首都圏新築戸建て価格、8ヵ月連続の上昇 - 最新不動産ニュースサイト「R.E.port」",
+      "summary": "首都圏新築戸建て価格、8ヵ月連続の上昇 最新不動産ニュースサイト「R.E.port」",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBNZzgwOGNFNnpMRHQ0RTdSQ2JjUU5XRmtibjhHR3h3QWJSWkhLS3VIYk1ld2x1NmJjSFllMlNQN1NzRE1MLWI0ZWx0UjlrVDhCdmUwT1RkRkRJMHo40gFiQVVfeXFMT1liTVhhTGl3T3FzSFVBTV9UUTl4WHhtOExvdnA5NS1yeG5YQTVueGpfT2FwWUVMa3RuNE5FRUhwVWZmM2Q2bU45UllOb3ZNZHFvb2VKRGtzMkVKc0lUaDZxd2c?oc=5",
+      "source": "最新不動産ニュースサイト「R.E.port」",
+      "published": "2026-11-26 18:10",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "8dae3df753351558b1",
+      "date": "2026-11-30",
+      "category": "不動産",
+      "title": "米国・ニュージャージー州で分譲マンション竣工 - 最新不動産ニュースサイト「R.E.port」",
+      "summary": "米国・ニュージャージー州で分譲マンション竣工 最新不動産ニュースサイト「R.E.port」",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9GbjVxbERFUDJPYjNnRC1mWmFyeDlCSWlPVFNQSWJfSk8yYWhDV3BKb25ZaV92Vl80TFgxVWI5dlcwY1E0RWw1LUVPekFnSFg0dW9lS3NOR0czNFF4?oc=5",
+      "source": "最新不動産ニュースサイト「R.E.port」",
+      "published": "2026-11-25 18:01",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "2afcb8e2bf87502201",
+      "date": "2026-11-30",
+      "category": "不動産",
+      "title": "東京・金町の再開発、40階建てタワマンを着工 - 最新不動産ニュースサイト「R.E.port」",
+      "summary": "東京・金町の再開発、40階建てタワマンを着工 最新不動産ニュースサイト「R.E.port」",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1BdzZrN3hhMVlfdzMxTVo0VXBIX2ZsMktuZ3NadXFVM0R4UGtTMzBZQXJHVjNtWURJc2d5c1Fxd29aNmlWSkg1ZFF6RGc4TG96cU5QNTl5QUlmS1dP?oc=5",
+      "source": "最新不動産ニュースサイト「R.E.port」",
+      "published": "2026-11-25 18:01",
+      "impact": "詳細は出典で確認してください。"
+    },
     {
       "id": "539e43948b4010d6fc",
       "date": "2026-11-29",
