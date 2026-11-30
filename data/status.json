@@ -1,5 +1,5 @@
 {
-  "rail_updated_at": "2026-11-30 23:04",
+  "rail_updated_at": "2026-12-01 00:17",
   "rail": {
     "yokohama": {
       "status": "情報を確認できません",
@@ -10,19 +10,17 @@
       "source": "https://www.tokyu.co.jp/unten2/unten.html"
     }
   },
-  "rates_updated_at": "2026年11月",
+  "rates_updated_at": "2026年12月（一部未確認）",
   "rates": {
     "flat35": {
-      "percent": "3.810",
-      "conditions": "21〜35年・融資率9割以下・新機構団信付きの最頻金利",
-      "source": "https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top/",
-      "month": "2026年11月"
+      "conditions": "2026年12月分の金利は未確認",
+      "source": "https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top/"
     },
     "mufg": {
-      "percent": "1.195",
+      "percent": "1.445",
       "conditions": "新規借入・ずーっと一律優遇コース適用金利",
       "source": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/index.html",
-      "month": "2026年11月"
+      "month": "2026年12月"
     }
   },
   "market": {
