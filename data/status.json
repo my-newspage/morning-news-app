@@ -27,9 +27,9 @@
   },
   "market": {
     "nikkei": {
-      "value": "58,711.11",
-      "change": "+1,211.95",
-      "time": "2026-11-27 大引",
+      "value": "60,070.75",
+      "change": "+1,359.64",
+      "time": "2026-11-30 大引",
       "source": "https://indexes.nikkei.co.jp/nkave/index/profile?cid=3&idx=nk225"
     },
     "usdjpy": {
