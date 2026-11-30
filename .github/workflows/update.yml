@@ -5,6 +5,9 @@ on:
     - cron: '0 0 * * *'
     - cron: '*/15 * * * *'
   workflow_dispatch:
+concurrency:
+  group: morning-news-app-refresh
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -18,8 +21,34 @@ jobs:
       - name: 運行情報を確認
         run: python update_status.py
       - name: RSSから記事を取得
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 0 * * *'
-        run: python update_news.py
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+            python update_news.py
+          else
+            python - <<'PY'
+          import datetime as dt
+          import json
+          import pathlib
+          import subprocess
+          import sys
+
+          now = dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
+          if now.hour < 9:
+              sys.exit(0)
+
+          # Scheduled jobs can arrive late or miss the nominal 09:00 JST slot.
+          # Check the actual issue date on every existing status run.
+          try:
+              feed = json.loads(pathlib.Path("data/news.json").read_text(encoding="utf-8"))
+              articles = feed.get("articles", [])
+          except (OSError, ValueError):
+              articles = []
+          if not any(article.get("date") == now.date().isoformat() for article in articles):
+              subprocess.run([sys.executable, "update_news.py"], check=True)
+          PY
+          fi
       - name: 取得結果を保存
         run: |
           git config user.name 'github-actions[bot]'
