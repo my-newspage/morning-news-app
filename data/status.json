@@ -1,5 +1,5 @@
 {
-  "rail_updated_at": "2026-12-01 10:17",
+  "rail_updated_at": "2026-12-01 12:19",
   "rail": {
     "yokohama": {
       "status": "情報を確認できません",
@@ -10,11 +10,13 @@
       "source": "https://www.tokyu.co.jp/unten2/unten.html"
     }
   },
-  "rates_updated_at": "2026年12月（一部未確認）",
+  "rates_updated_at": "2026年12月",
   "rates": {
     "flat35": {
-      "conditions": "2026年12月分の金利は未確認",
-      "source": "https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top/"
+      "percent": "3.850",
+      "conditions": "21〜35年・融資率9割以下・新機構団信付きの最頻金利",
+      "source": "https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top/",
+      "month": "2026年12月"
     },
     "mufg": {
       "percent": "1.445",
