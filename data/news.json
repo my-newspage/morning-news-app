@@ -1,6 +1,133 @@
 {
-  "updated_at": "2026-11-30 09:48",
+  "updated_at": "2026-12-01 09:52",
+  "sales": [],
+  "today_count": 11,
   "articles": [
+    {
+      "id": "4ccaf594bba5619e",
+      "date": "2026-12-01",
+      "category": "ファッション",
+      "title": "サロモン × atmos「XT-EVO Chromatic」、シルバーの別注を抽選販売",
+      "summary": "メタリックシルバーをまとった別注スニーカー。税込30,800円。公式オンライン抽選は12月3日8:59まで、オンライン発売は12月5日。",
+      "url": "https://launch.atmos-tokyo.com/t/8413671",
+      "source": "atmos",
+      "published": "2026-11-30",
+      "impact": "発売日・価格・在庫は公式情報をご確認ください。",
+      "image": "https://cdn.atmos-t.com/uploads/item/origin_images/8413671/ef224924-f514-4a58-9e18-15516b190673.jpg"
+    },
+    {
+      "id": "60de31022151afdc",
+      "date": "2026-12-01",
+      "category": "ファッション",
+      "title": "エア ジョーダン 4「Bred」、黒×赤の定番カラーが復刻",
+      "summary": "1989年のカラーを再現した黒・赤・グレーのモデル（IX8180-001）。11月27日にatmosで発売、税込34,100円。サイズ別の在庫は未確認。",
+      "url": "https://launch.atmos-tokyo.com/t/8413682",
+      "source": "atmos",
+      "published": "2026-11-27",
+      "impact": "発売日・価格・在庫は公式情報をご確認ください。",
+      "image": "https://cdn.atmos-t.com/uploads/item/origin_images/8413682/1091a08d-c54b-45bc-b061-0758e0113692.jpg"
+    },
+    {
+      "id": "d7fe4a7d622aba22",
+      "date": "2026-12-01",
+      "category": "ファッション",
+      "title": "ジャーナル スタンダード別注のニューエラ、全24色のキャップ",
+      "summary": "前面ロゴと背面の通気穴の刺しゅうを同色にした別注9FORTY。全24色、税込7,150円。12月3日から順次発売。",
+      "url": "https://prtimes.jp/main/html/rd/p/000002802.000011498.html",
+      "source": "JOURNAL STANDARD",
+      "published": "2026-11-23",
+      "impact": "発売日・価格・在庫は公式情報をご確認ください。",
+      "image": "https://prcdn.freetls.fastly.net/release_image/11498/2802/11498-2802-58e7d9b12c495f83fad4e49578a817b5-2160x2700.jpg?width=900"
+    },
+    {
+      "id": "b174b31ec141c50a",
+      "date": "2026-12-01",
+      "category": "ファッション",
+      "title": "ワイルドシングス × オッシュマンズ × プロップスストアの防寒パーカ",
+      "summary": "裏地にOctaを使った「Frost Thermal Parka」。黒とダークブラウン、M〜XLで税込30,800円。一部店舗で発売済み、公式通販は12月1日20:00から。",
+      "url": "https://prtimes.jp/main/html/rd/p/000000030.000171061.html",
+      "source": "OSHMAN’S",
+      "published": "2026-11-26",
+      "impact": "発売日・価格・在庫は公式情報をご確認ください。",
+      "image": "https://prcdn.freetls.fastly.net/release_image/171061/30/171061-30-706699bfcb0a7dd933e2e0c2a4934f20-2160x2700.jpg?width=900"
+    },
+    {
+      "id": "d7045a1a9d65db928a",
+      "date": "2026-12-01",
+      "category": "金融市場",
+      "title": "債券寄り付き 先物、続落 米債券安で - 日本経済新聞",
+      "summary": "債券寄り付き 先物、続落 米債券安で 日本経済新聞",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1yUWtlR1lPQTBodlJRWThfcFdxQU5oWXNyNGI4TEdIbDZlOXY4S0lQMkl5MnRGLXVBYTg4N3YteDdPcnp2cDd2R0dqRWJXNXBYdmxnRXJvSjNrTV95NkRKTjViYVJwYzZOV0VlaA?oc=5",
+      "source": "日本経済新聞",
+      "published": "2026-12-01 09:09",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "ffc584d48ac3072169",
+      "date": "2026-12-01",
+      "category": "金融市場",
+      "title": "日経平均株価、AI半導体市場巡る不透明感拭えず（先読み株式相場） - 日本経済新聞",
+      "summary": "日経平均株価、AI半導体市場巡る不透明感拭えず（先読み株式相場） 日本経済新聞",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0yOWtzaHJ5TTZMbUpCcmo2MUl0MFM2T3NWUVh3RlFUQXluTUhJYm5BalBoUk14RENYZjNfanFKVnQ1WDBtYlp5U21Gb3dJektDQ1Z0cVh0WUZWcDJXQ3NWOEN3Mk44cTJvX25BaA?oc=5",
+      "source": "日本経済新聞",
+      "published": "2026-12-01 08:04",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "462921cae7522d406f",
+      "date": "2026-12-01",
+      "category": "世界情勢",
+      "title": "ウクライナ、ベラルーシ経由で穀物の鉄道輸送を検討＝情報筋 - Reuters",
+      "summary": "ウクライナ、ベラルーシ経由で穀物の鉄道輸送を検討＝情報筋 Reuters",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPRVk3VFNyUHpxcmdNYUt2YkMtcjNRRzU4bHhqeUdBRDRNZXlJTEs2Ukw3ZmVTTi0yVzRxV20tbExobmdFSHJtRFRzWXlWWEQxWlFZTFVOWkY2YTAtaVhoTU1tSDdOVUo5UGRyaW9aZWJVNXVTWHBWZEV2RFpsSjJSTmJ2SjRadw?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-01 09:38",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "48db9e4271c1c5de64",
+      "date": "2026-12-01",
+      "category": "世界情勢",
+      "title": "ロシア貨物船、エジプト沖で攻撃受け沈没か 乗員15人救助 - Reuters",
+      "summary": "ロシア貨物船、エジプト沖で攻撃受け沈没か 乗員15人救助 Reuters",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxObGtfMm5iTU1aRFlFREJMZ3NYNi01YnM0emFEWmxTZVBSZ3YtclBRTW5uQm5aWS11LWMtUmVtREU5MWpyZmQ1Q29fQm1Xc0l4WWJPX0l3UXltVnlfblJKc0ZMTVpLQlNLVnVfR0hheVJpQV9tbWlLcGtNTy1EVTFEVWFfM24yZw?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-01 07:56",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "171ec2f9cfc56daa",
+      "date": "2026-12-01",
+      "category": "不動産",
+      "title": "10月の新設住宅着工、前年同月比10.0％減",
+      "summary": "国土交通省が11月30日公表。持家・貸家・分譲住宅がいずれも前年同月を下回った。一方、季節調整済み年率換算戸数は前月比0.1％増。",
+      "url": "https://www.mlit.go.jp/report/press/joho04_hh_001404.html",
+      "source": "国土交通省",
+      "published": "2026-11-30",
+      "impact": "前年同月比と季節調整済み前月比は比較対象が異なります。"
+    },
+    {
+      "id": "c10f1e8b15b59740ba",
+      "date": "2026-12-01",
+      "category": "不動産",
+      "title": "全国賃料統計、オフィスは3年連続で上昇 - 最新不動産ニュースサイト「R.E.port」",
+      "summary": "全国賃料統計、オフィスは3年連続で上昇 最新不動産ニュースサイト「R.E.port」",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE00dlRBbHkwV2xXY0Rmd0QweDNqeWRJWUJ3LWltdm1CaG9iYlRMbE05eGY5Q0RHSFBFNDhnOG5RNTFxQ1oxUFZBaF9UTkFyUnE4WHN2M2lfUV9FU3Ix0gFiQVVfeXFMTmp0UjQyS25PTGNoWG1aN3NFOGN1ZlRSTkZOY3hBbjZCTmZzUnI5TUVyY3kyU05uLTVqM09Zb29mNm11RWkxUmg0T0RJNV9MUG15UnhublVVV2pYcWpDcHp0T0E?oc=5",
+      "source": "最新不動産ニュースサイト「R.E.port」",
+      "published": "2026-11-30 20:39",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "ca20ea1c20d087740f",
+      "date": "2026-12-01",
+      "category": "不動産",
+      "title": "野村不他、千葉・船橋で1,226戸のマンション開発 - 最新不動産ニュースサイト「R.E.port」",
+      "summary": "野村不他、千葉・船橋で1,226戸のマンション開発 最新不動産ニュースサイト「R.E.port」",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE0zUU03ZTJYWHRWYThsYlprRGRwbWJ4NmJOdW1vdXVWZl9zRnp5Z2d2U2NELWpibXJZMUl6UGdLWDhBZWpMTGtGNmo4UGIzNnhOQUtSM3V6RGdqNDY0ejhhWDhn?oc=5",
+      "source": "最新不動産ニュースサイト「R.E.port」",
+      "published": "2026-11-30 20:23",
+      "impact": "詳細は出典で確認してください。"
+    },
     {
       "id": "50b5d56412fbcd71fc",
       "date": "2026-11-30",
@@ -1285,7 +1412,5 @@
       "source": "日本インタビュ新聞",
       "published": "2026-11-19 07:29"
     }
-  ],
-  "sales": [],
-  "today_count": 11
+  ]
 }
