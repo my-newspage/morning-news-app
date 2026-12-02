@@ -6,6 +6,7 @@ import html
 import json
 import pathlib
 import re
+import unicodedata
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -207,6 +208,15 @@ for lane, quota, _ in FASHION_LANES:
         count += 1
         if count >= quota:
             break
+def rss_story_key(article):
+    def normalize(text):
+        return ' '.join(unicodedata.normalize('NFKC', text).casefold().split())
+
+    # Google RSS may wrap the same publisher headline in multiple redirect URLs.
+    return article['category'], normalize(article['source']), normalize(article['title'])
+
+
+seen_rss = set()
 for category, lane, query, quota, pattern in LANES:
     try:
         candidates = [parse(item, category, pattern) for item in feed(query)]
@@ -216,10 +226,12 @@ for category, lane, query, quota, pattern in LANES:
     candidates = sorted((a for a in candidates if a), key=lambda a: a['published'], reverse=True)
     count = 0
     for article in candidates:
-        if article['id'] in seen:
+        key = rss_story_key(article)
+        if article['id'] in seen or key in seen_rss:
             continue
         new.append(article)
         seen.add(article['id'])
+        seen_rss.add(key)
         count += 1
         if count >= quota:
             break
