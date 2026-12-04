@@ -14,16 +14,28 @@
       "impact": "価格・発売日・在庫は元記事とブランド公式情報で確認してください。"
     },
     {
-      "id": "8d359452602a777774",
+      "id": "f0e733e5723df4861e",
       "date": "2026-12-04",
       "category": "ファッション",
-      "title": "thisisneverthat × Timberlandの新たなコラボレーションシューズが12月4日にリリース",
-      "summary": "thisisneverthat（ディスイズネバーザット）とTimberland（ティンバーランド）による新たなコラボレーションシューズ『TNT Classic 3-Eye Lug Boat Shoe』が 12月4日（金） にリリースされる。 継続的にコラボレーションを展開している両者だが、今回は長年にわたり愛され続けてきたTimberlandのクラシックモデ",
-      "url": "https://mastered.jp/news/thisisneverthat-x-timberland-20261204/",
-      "image": "https://cdn.mastered.jp/wp-content/uploads/2026/12/03001909/timdnsacbsaocodsakcdsac-1.png",
-      "source": "Mastered",
-      "published": "2026-12-03 08:00",
-      "impact": "価格・発売日・在庫は元記事とブランド公式情報で確認してください。"
+      "title": "アシックス×JICHOI「HYPERSYNC」、ストラップ仕様の2色が登場",
+      "summary": "レスリングシューズから着想を得た「HYPERSYNC」を、ソウル発のJICHOIと共同でアレンジ。ゴム製ストラップと面ファスナーを組み合わせた2色で、各19,800円。",
+      "url": "https://www.atmos-tokyo.com/lp/asics-hypersync-jichoi",
+      "image": "https://assets.atmos-tokyo.com/assets/img/features/asics-hypersync-jichoi/slide-1.jpg",
+      "source": "atmos",
+      "published": "",
+      "impact": "atmosの抽選受付は終了。12月4日から当選分を順次発送予定。"
+    },
+    {
+      "id": "d90391907f60f658c2",
+      "date": "2026-12-04",
+      "category": "ファッション",
+      "title": "ビームス プラス×ダナー、シアリングの耳当て付きキャップが登場",
+      "summary": "ビームス プラスとダナーの初コラボにウィリアム エラリーが参加。ワックスコットンにシアリングの耳当てを合わせた「Hunter’s Cap」はカーキ1色で税込30,800円。12月4日からビームス プラス 原宿などで販売。",
+      "url": "https://www.beams.co.jp/news/5127/",
+      "image": "https://cdn-cms.beams.co.jp/cdn/cms/news/5127/body_iroYlJ.jpg",
+      "source": "BEAMS",
+      "published": "",
+      "impact": "オンライン販売は準備が整い次第。取り扱い店舗は公式発表へ。"
     },
     {
       "id": "42b65b98e5bf50f11e",
@@ -1775,5 +1787,5 @@
     }
   ],
   "sales": [],
-  "today_count": 10
+  "today_count": 11
 }
