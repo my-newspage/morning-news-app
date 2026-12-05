@@ -185,6 +185,29 @@ def fashion_lane(article):
                 return lane
     return None
 
+FASHION_IDENTIFIED_RELEASES = (
+    # The same dated launch appeared under three publisher/day combinations.
+    ('thisisneverthat-timberland-tnt-classic-3eye-20261204',
+     dt.date(2026, 12, 4),
+     re.compile(r'\bthisisneverthat\s*(?:[x×]|と)\s*timberland(?![a-z0-9])'),
+     re.compile(r'\btnt classic 3[- ]eye lug boat shoe(?![a-z0-9])')),
+)
+
+def fashion_release_key(article):
+    def norm(text):
+        return ' '.join(unicodedata.normalize('NFKC', text).casefold()
+                        .replace('®', '').replace('‐', '-').split())
+    title = norm(article.get('title', ''))
+    text = norm(' '.join(article.get(key, '') for key in ('title', 'summary', '_details')))
+    try:
+        edition_day = dt.date.fromisoformat(article.get('date', ''))
+    except ValueError:
+        return None
+    for key, release_day, pair, model in FASHION_IDENTIFIED_RELEASES:
+        if abs((edition_day - release_day).days) <= 7 and pair.search(title) and model.search(text):
+            return key
+    return None
+
 try:
     old = json.loads(PATH.read_text(encoding='utf-8')).get('articles', [])
 except (FileNotFoundError, ValueError):
@@ -192,12 +215,17 @@ except (FileNotFoundError, ValueError):
 seen = {a['id'] for a in old if a.get('date') != NOW.date().isoformat()}
 seen_fashion_urls = {a.get('url', '').rstrip('/') for a in old
                      if a.get('category') == 'ファッション' and a.get('date') != NOW.date().isoformat()}
+seen_fashion_releases = {key for article in old
+                         if article.get('category') == 'ファッション'
+                         and article.get('date') != NOW.date().isoformat()
+                         and (key := fashion_release_key(article))}
 new = []
 fashion = fashion_articles()
 for lane, quota, _ in FASHION_LANES:
     count = 0
     for article in fashion:
-        if (article['id'] in seen or article['url'].rstrip('/') in seen_fashion_urls
+        release = fashion_release_key(article)
+        if (release in seen_fashion_releases or article['id'] in seen or article['url'].rstrip('/') in seen_fashion_urls
                 or fashion_lane(article) != lane):
             continue
         article = {key: value for key, value in article.items() if key != '_details'}
@@ -205,6 +233,8 @@ for lane, quota, _ in FASHION_LANES:
         article_summary(article)
         seen.add(article['id'])
         seen_fashion_urls.add(article['url'].rstrip('/'))
+        if release:
+            seen_fashion_releases.add(release)
         count += 1
         if count >= quota:
             break
