@@ -165,7 +165,7 @@ def parse(item, category, pattern):
 FASHION_LANES = [
     ('靴', 2, r'スニーカー|シューズ|靴|ローファー|ブーツ|サンダル|モックシューズ|オールスター|\bSneakers?\b'),
     ('小物', 1, r'バッグ|財布|ウォレット|腕時計|帽子|キャップ|ニット帽|ビーニー|Beanie|眼鏡|サングラス|アイウェア|ネックレス|指輪'),
-    ('服', 1, r'ジャケット|ニット|スウェット|シャツ|コート|パンツ|Tシャツ')]
+    ('服', 1, r'ジャケット|ニット|スウェット|シャツ|コート|パンツ|ジーンズ|フーディー|Tシャツ')]
 FASHION_PROFILE = re.compile(r'香水|パフューム|フレグランス|コスメ|インタビュー|愛用品|私物|着こなし|スナップ|ピックアップトラック|ランドローバー|自動車|バイク|映画', re.I)
 FASHION_GENERIC_PRODUCT = re.compile(r'アイテム|ラインアップ|コレクション|ラインナップ|新作|別注|新色', re.I)
 FASHION_RELEASE = re.compile(r'発売|販売|新作|新登場|登場|新色|コラボ|別注|ローンチ|限定|再販|値下げ|セール', re.I)
@@ -177,13 +177,18 @@ def fashion_lane(article):
         return None
     if not FASHION_RELEASE.search(title + ' ' + details):
         return None
-    # Consult the body only for a product-news headline that leaves the item unnamed.
-    for text in (title, details if FASHION_GENERIC_PRODUCT.search(title) else ''):
-        # Avoid misreading a knit cap as general knitwear.
-        for lane, _, pattern in FASHION_LANES:
-            if re.search(pattern, text, re.I):
-                return lane
-    return None
+    # A named product in the headline is stronger than incidental body mentions.
+    for lane, _, pattern in FASHION_LANES:
+        if re.search(pattern, title, re.I):
+            return lane
+    if not FASHION_GENERIC_PRODUCT.search(title):
+        return None
+    # For broad collaboration headlines, the first named item in the article
+    # lead usually identifies the story better than a fixed lane priority.
+    matches = [(match.start(), lane) for lane, _, pattern in FASHION_LANES
+               if (match := re.search(pattern, details, re.I))]
+    return min(matches, key=lambda hit: hit[0])[1] if matches else None
+
 
 FASHION_IDENTIFIED_RELEASES = (
     # The same dated launch appeared under three publisher/day combinations.
