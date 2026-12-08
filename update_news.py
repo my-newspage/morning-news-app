@@ -177,17 +177,14 @@ def fashion_lane(article):
         return None
     if not FASHION_RELEASE.search(title + ' ' + details):
         return None
-    # A named product in the headline is stronger than incidental body mentions.
-    for lane, _, pattern in FASHION_LANES:
-        if re.search(pattern, title, re.I):
-            return lane
-    if not FASHION_GENERIC_PRODUCT.search(title):
-        return None
-    # For broad collaboration headlines, the first named item in the article
-    # lead usually identifies the story better than a fixed lane priority.
-    matches = [(match.start(), lane) for lane, _, pattern in FASHION_LANES
-               if (match := re.search(pattern, details, re.I))]
-    return min(matches, key=lambda hit: hit[0])[1] if matches else None
+    # Classify by the first named product. A later mention of shoes must
+    # not take over a headline that leads with bags or clothing.
+    for text in (title, details if FASHION_GENERIC_PRODUCT.search(title) else ''):
+        matches = [(match.start(), lane) for lane, _, pattern in FASHION_LANES
+                   if (match := re.search(pattern, text, re.I))]
+        if matches:
+            return min(matches, key=lambda hit: hit[0])[1]
+    return None
 
 
 FASHION_IDENTIFIED_RELEASES = (
