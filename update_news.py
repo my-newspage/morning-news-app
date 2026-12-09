@@ -61,8 +61,10 @@ def fashion_articles():
             if not match:
                 continue
             summary = re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', description)).strip()
-            summary = summary.replace('このコンテンツは FASHIONSNAP が配信しています。', '').strip()[:180]
-            found.append(make_fashion(title, url, 'FASHIONSNAP', published, match.group(1), summary))
+            summary = summary.replace('このコンテンツは FASHIONSNAP が配信しています。', '').strip()
+            article = make_fashion(title, url, 'FASHIONSNAP', published, match.group(1), summary[:180])
+            article['_display_summary'] = summary
+            found.append(article)
     except Exception as exc:
         print(f'Fashion source error FASHIONSNAP: {exc}')
     # Additional editorial feeds, with links to each publisher's own article.
@@ -107,15 +109,27 @@ def make_fashion(title, url, source, published, image, summary):
             'image': image, 'source': source, 'published': published.strftime('%Y-%m-%d %H:%M'),
             'impact': '価格・発売日・在庫は元記事とブランド公式情報で確認してください。'}
 
-def article_summary(article):
+def fit_fashion_summary(excerpt, limit=180):
+    excerpt = excerpt.strip()
+    if len(excerpt) <= limit and not excerpt.endswith(('…', '...')):
+        return excerpt
+    # Match Japanese sentence marks rather than periods in brands or numbers.
+    ends = re.finditer(r'''[。！？]+[」』）】”’]*(?![」』）】”’！？。])''', excerpt)
+    end = max((match.end() for match in ends if match.end() <= limit), default=0)
+    if end:
+        return excerpt[:end]
+    return excerpt if len(excerpt) <= limit else excerpt[:limit - 1].rstrip(' …') + '…'
+
+def article_summary(article, excerpt):
     if article['source'] != 'HOUYHNHNM':
+        article['summary'] = fit_fashion_summary(excerpt)
         return
     try:
         page = get(article['url']).decode('utf-8', 'ignore')
         match = re.search(r'<meta\s+name="description"[^>]+content="([\s\S]*?)"\s*/?>', page)
         if match:
             excerpt = re.sub(r'\s+', ' ', html.unescape(match.group(1))).strip()
-            article['summary'] = excerpt[:180] + ('…' if len(excerpt) > 180 else '')
+            article['summary'] = fit_fashion_summary(excerpt)
     except Exception as exc:
         print(f'Article summary error {article["url"]}: {exc}')
     if not article['summary']:
@@ -230,9 +244,10 @@ for lane, quota, _ in FASHION_LANES:
         if (release in seen_fashion_releases or article['id'] in seen or article['url'].rstrip('/') in seen_fashion_urls
                 or fashion_lane(article) != lane):
             continue
-        article = {key: value for key, value in article.items() if key != '_details'}
+        excerpt = article.get('_display_summary', article.get('_details', article['summary']))
+        article = {key: value for key, value in article.items() if key not in ('_details', '_display_summary')}
+        article_summary(article, excerpt)
         new.append(article)
-        article_summary(article)
         seen.add(article['id'])
         seen_fashion_urls.add(article['url'].rstrip('/'))
         if release:
