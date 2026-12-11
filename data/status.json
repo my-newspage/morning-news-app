@@ -1,5 +1,5 @@
 {
-  "rail_updated_at": "2026-12-12 04:55",
+  "rail_updated_at": "2026-12-12 05:58",
   "rail": {
     "yokohama": {
       "status": "情報を確認できません",
@@ -33,9 +33,9 @@
       "source": "https://indexes.nikkei.co.jp/nkave/index/profile?cid=3&idx=nk225"
     },
     "usdjpy": {
-      "value": "161.39",
-      "change": "-0.31",
-      "time": "2026-12-12 04:49",
+      "value": "161.37",
+      "change": "-0.33",
+      "time": "2026-12-12 05:50",
       "source": "https://trust.sbishinseibank.co.jp/sp/market_rates/"
     }
   }
