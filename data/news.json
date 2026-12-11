@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-11 10:13",
+  "updated_at": "2026-12-11 16:00",
   "articles": [
     {
       "id": "a23826cb1a48390fb4",
       "date": "2026-12-11",
       "category": "ファッション",
       "title": "ENGINEERED GARMENTS x PARABOOT が異なる2つの革靴を融合した限定モデル WILLIAM FLEUR を発売",
-      "summary": "ニューヨークを拠点にミリタリーやワークウェアを独自の視点で再構築する〈ENGINEERED GARMENTS（エンジニアド ガーメンツ）〉と、1908年創業のフランスのシューズメーカー〈PARABOOT（パラブーツ）〉がコラボレーションシューズ WILLIAM FLEURを発表した。",
+      "summary": "ウイングチップの穴飾りとダブルモンクの革靴を一足に。税込115,500円で、12月11日11:30からネペンテス直営店と公式通販で販売。",
       "url": "https://hypebeast.com/jp/2026/12/engineered-garments-paraboot-collaboration-william-fleur-info",
       "image": "https://image-cdn.hypb.st/https%3A%2F%2Fjp.hypebeast.com%2Ffiles%2F2026%2F12%2F10%2Fengineered-garments-paraboot-collaboration-william-fleur-info00.jpg?w=800&cbr=1&q=90&fit=max",
       "source": "HYPEBEAST Japan",
@@ -14,23 +14,11 @@
       "impact": "価格・発売日・在庫は元記事とブランド公式情報で確認してください。"
     },
     {
-      "id": "c12aae30d3871f74b9",
-      "date": "2026-12-11",
-      "category": "ファッション",
-      "title": "冬の街で履く、大人顔のチャッカブーツ。カナダのセレクトショップ・ヘイブンとリーガル シュー&カンパニーがコラボ。",
-      "summary": "先日、20周年を迎えたカナダ発のセレクトショップ「ヘイブン（HAVEN）」。ドメスティックブランドも多く取り扱っていて、日本のファッション好きにもよく知られているお店です。そんな「ヘイブン」と〈リーガル シュー&カンパニー（REGAL Shoe & Co.）〉がコラボレーション。クラシックで大人顔の、チャッカブーツを発売します。",
-      "url": "https://www.houyhnhnm.jp/news/1196011/",
-      "image": "https://www.houyhnhnm.jp/wp-content/uploads/2026/12/2.jpg",
-      "source": "HOUYHNHNM",
-      "published": "2026-12-10 14:25",
-      "impact": "価格・発売日・在庫は元記事とブランド公式情報で確認してください。"
-    },
-    {
       "id": "4e8d7b1881f62fe701",
       "date": "2026-12-11",
       "category": "ファッション",
       "title": "小林節正の手掛けるMOUNTAIN FOLKS TAILORINGから2型のベースボールキャップがドロップ",
-      "summary": "MOUNTAIN RESEARCH（マウンテンリサーチ）のチーフデザイナーを退任後、小林節正が2025年秋冬シーズンより、密かにスタートさせたMOUNTAIN RESEARCH傘下のサブレーベル・MOUNTAIN FOLKS TAILORING（マウンテンフォークステーラーリング）。",
+      "summary": "マウンテンリサーチ傘下のレーベルによるベースボールキャップ2型。ツイードとウールを使った冬向けの新作で、12月12日発売。",
       "url": "https://mastered.jp/news/mountainfolkstailoring-20261212/",
       "image": "https://cdn.mastered.jp/wp-content/uploads/2026/12/11001211/moufdncdsaocdsakcodsacda-2.jpg",
       "source": "Mastered",
@@ -38,70 +26,81 @@
       "impact": "価格・発売日・在庫は元記事とブランド公式情報で確認してください。"
     },
     {
-      "id": "b67ab00c80ed1b0958",
+      "id": "eb130b88bcb7462171",
       "date": "2026-12-11",
       "category": "ファッション",
-      "title": "Wrangler × MIU MIU UPCYCLEDのカウボーイカットジーンズ",
-      "summary": "Wrangler（ラングラー）と、MIU MIU（ミュウミュウ）のサステナブルプロジェクトであるMIU MIU UPCYCLEDの協業によって誕生したカウボーイカットジーンズが、新たにリリースされた。",
-      "url": "https://mastered.jp/news/wrangler-x-miumiuupcycled-20261211/",
-      "image": "https://cdn.mastered.jp/wp-content/uploads/2026/12/11001140/mmdusodcosancdsaocodsa-6.jpg",
+      "title": "Unlikely for COVERCHORDによる別注コレクション『Forever Young』の新作が12月19日に発売",
+      "summary": "黒とチャコールを中心に、デニムとコーデュロイを使ったリバーシブルジャケット、フェアアイルニット、ワークパンツなどを展開。12月19日、COVERCHORDの店舗と通販で発売予定。",
+      "url": "https://mastered.jp/news/unlikely-for-coverchord-20261219/",
+      "image": "https://cdn.mastered.jp/wp-content/uploads/2026/12/11002021/undksacsakcodsaocodsacdosa-7.jpg",
       "source": "Mastered",
-      "published": "2026-12-11 08:09",
+      "published": "2026-12-11 11:00",
       "impact": "価格・発売日・在庫は元記事とブランド公式情報で確認してください。"
+    },
+    {
+      "id": "b17fe128e0d9a89797",
+      "date": "2026-12-11",
+      "category": "金融市場",
+      "title": "日銀公表：11月の企業物価は前年比7.7％上昇",
+      "summary": "国内企業物価指数は前月比でも0.6％上昇。円ベースの輸入物価は前年同月比28.0％上昇した。",
+      "url": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf",
+      "source": "日本銀行",
+      "published": "2026-12-10 08:50",
+      "impact": "企業間取引の価格を示す指標。店頭の価格を測る消費者物価とは異なります。"
+    },
+    {
+      "id": "a7737db7a41710f331",
+      "date": "2026-12-11",
+      "category": "金融市場",
+      "title": "食料品の消費税減税法案、参院特別委で質疑",
+      "summary": "食料品の消費税率を2年間、8％から1％に引き下げる案。衆院が11月6日に可決し、12月11日に参院の特別委員会で質疑が行われた。",
+      "url": "https://newsdig.tbs.co.jp/articles/-/3149305",
+      "source": "TBS NEWS DIG",
+      "published": "2026-12-10 18:15",
+      "impact": "委員会での審議と法案の成立は別です。"
     },
     {
       "id": "8b56d8c3306a1cc1df",
       "date": "2026-12-11",
       "category": "金融市場",
       "title": "長期金利2.6%割れ、5カ月ぶり低さ 株安でリスク回避の債券買い - 日本経済新聞",
-      "summary": "長期金利2.6%割れ、5カ月ぶり低さ 株安でリスク回避の債券買い 日本経済新聞",
+      "summary": "11日午前、国内の長期金利が2.6％を下回った。日本経済新聞は、株安を受けたリスク回避の国債買いが背景と報じた。",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9GYUd3b3Z2dDVDVFB6RmhxOGcxOHZhcHFLWUN0Q1Y2VVVZekdkWVJndWNGQ2NnQWVya2JWYkF5eVUzTkFCT0lwQmc0bFZ0ZVkxNDlwbVUtZVRjeWg0R2ZaUnhuTHdVM1Z6WXI3UA?oc=5",
       "source": "日本経済新聞",
       "published": "2026-12-11 09:19",
       "impact": "詳細は出典で確認してください。"
     },
     {
-      "id": "308167c548916c2b22",
-      "date": "2026-12-11",
-      "category": "金融市場",
-      "title": "債券寄り付き 長期金利2.595%に低下 半年ぶり低水準 リスク回避の買い - 日本経済新聞",
-      "summary": "債券寄り付き 長期金利2.595%に低下 半年ぶり低水準 リスク回避の買い 日本経済新聞",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB4TUFlelpRMlc3NURkZ2Rsa2xBVk5YdkhMdTBSeUhEZkJtVGtpNkp4QUdLR3ZZQjRXY1RxVXp2Y2JseVVoZU9HU2wzMmlXd2pWTkVJNm1kdnBvcTBrYXJtQzFySXVKeDJfRTRHag?oc=5",
-      "source": "日本経済新聞",
-      "published": "2026-12-11 09:13",
-      "impact": "詳細は出典で確認してください。"
-    },
-    {
-      "id": "aec73baf288b497e4d",
+      "id": "6e73721dbe8bde6958",
       "date": "2026-12-11",
       "category": "世界情勢",
-      "title": "マクロスコープ：強まる円安、介入機運は高まらず 政府内で揺れる「次の一手」 - Reuters",
-      "summary": "マクロスコープ：強まる円安、介入機運は高まらず 政府内で揺れる「次の一手」 Reuters",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5kNTdIbTY4UVpJUHhzNXlOZUdJOGZJa0hTT2NCYUV0S3Z1WWlqQ1pQN1EwdHVOZTdjb1lqTGlEeHROZWRybzRJa3MyR1lqTG5BVE5GdGxOVGcweHNOdmd2SGFuYlBKMWQ3VVlWeHhaV0xhUktGeDRmaWx1RGMwUQ?oc=5",
-      "source": "Reuters",
-      "published": "2026-12-09 11:11",
-      "impact": "詳細は出典で確認してください。"
+      "title": "米中の貿易休戦、トランプ氏が延長の意向",
+      "summary": "トランプ米大統領は10日、1月10日に期限を迎える中国との貿易休戦を延長する考えを示した。習近平国家主席との会談でも議題になる見通し。",
+      "url": "https://www.newsweekjapan.jp/articles/-/342903?display=b",
+      "source": "Reuters（ニューズウィーク日本版）",
+      "published": "",
+      "impact": "米側が示した方針で、両国が延長に合意したという発表ではありません。"
+    },
+    {
+      "id": "2391339727a1526d86",
+      "date": "2026-12-11",
+      "category": "世界情勢",
+      "title": "IMF、米FRBのインフレ抑制を支持",
+      "summary": "IMFのコザック報道官は10日、FRBの金融引き締めを適切と評価した。FRBは8〜9日の会合で政策金利を0.25ポイント引き上げ、4.00〜4.25％とした。",
+      "url": "https://www.newsweekjapan.jp/articles/-/342910",
+      "source": "Reuters（ニューズウィーク日本版）",
+      "published": "2026-12-11 02:57",
+      "impact": "IMFの見解は米国の追加利上げを決めるものではありません。"
     },
     {
       "id": "39e1ea211a8e131d34",
       "date": "2026-12-11",
       "category": "世界情勢",
       "title": "米国は重要なウクライナ支援国、トランプ政権を全面信頼＝ＮＡＴＯ事務総長 - Reuters",
-      "summary": "米国は重要なウクライナ支援国、トランプ政権を全面信頼＝ＮＡＴＯ事務総長 Reuters",
+      "summary": "NATOのルッテ事務総長は8日、米国をウクライナにとって重要な支援国と位置づけ、トランプ政権への信頼を維持すると述べた。",
       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPdGVzZTVJSklGMVhCVXZQNVNpZ0owZnFzd1dIWUJuNDRNaHQ4SkFRRzJFMXZYb1YyTlBlTkNKdEd2dXM0ZUtqLWpKN2RWZVgyb3B0cGFOa3JVaEctTW45NTNraVYyYVY2MW9yOFp0OTNzZmJrNXRGMFB3aDlUcml0SUk3clYyUQ?oc=5",
       "source": "Reuters",
       "published": "2026-12-09 05:19",
-      "impact": "詳細は出典で確認してください。"
-    },
-    {
-      "id": "f28a0264706ab506e7",
-      "date": "2026-12-11",
-      "category": "不動産",
-      "title": "オフィス環境づくりは「投資」との回答が67％に増加 - 最新不動産ニュースサイト「R.E.port」",
-      "summary": "オフィス環境づくりは「投資」との回答が67％に増加 最新不動産ニュースサイト「R.E.port」",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBhc3VyZmxIaEp4RVcwU3k0eTJTYm8tNFdtbWlPNTB4Tk5lcXJYNzlZY3JJM2daUFhlaHBLRm81UFFfXzEzMm9fYXk1UGp3YjJiV1Z6Z1dudDhhX1JX0gFiQVVfeXFMTUFTVUY4V3lwTlpodUpqZlhsLVRLNzNaYjBUMThTVVhrN3FRVm5YcEdObHpIMWp6TEhRWGpxWmxJX2dkYW9ITVo2cGRGNzhyQUw1SVVUaDNPM2JrY0YzaWtZVmc?oc=5",
-      "source": "最新不動産ニュースサイト「R.E.port」",
-      "published": "2026-12-10 18:25",
       "impact": "詳細は出典で確認してください。"
     },
     {
@@ -109,22 +108,11 @@
       "date": "2026-12-11",
       "category": "不動産",
       "title": "首都圏既存マンション成約件数、8ヵ月連続で減少 - 最新不動産ニュースサイト「R.E.port」",
-      "summary": "首都圏既存マンション成約件数、8ヵ月連続で減少 最新不動産ニュースサイト「R.E.port」",
+      "summary": "11月の首都圏の中古マンション成約は3,386件で前年比23.7％減。神奈川県は881件で20.9％減。首都圏の在庫は29.9％増えた。",
       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE01ZHdBclgxV3NmM1U2cTNrT0lsX1czdFpSLTRYUWJucnYxRkYzRkVqVmVYUXdOVmtwbjRaX3JRdWR2Q2RMVlA0cXY0UWdhVWpMaGptMWZXems5ZmNv0gFiQVVfeXFMTXptakVlaHIyRHRrN2h3SFN2RzQyX0l5aVlkRlFkUHpqRkRDZ3ZhdjZZM0ZOdmhNeldVbzhVb2FZNEdaa1BZTU8xUDBCS242TmF0blhZMDZVZC1FSjRzS1lPTFE?oc=5",
       "source": "最新不動産ニュースサイト「R.E.port」",
       "published": "2026-12-10 18:00",
-      "impact": "詳細は出典で確認してください。"
-    },
-    {
-      "id": "73775109920e85c151",
-      "date": "2026-12-11",
-      "category": "不動産",
-      "title": "東建・野村不、千葉県で駅至近・冷凍冷蔵併設の物流施設 - 最新不動産ニュースサイト「R.E.port」",
-      "summary": "東建・野村不、千葉県で駅至近・冷凍冷蔵併設の物流施設 最新不動産ニュースサイト「R.E.port」",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBUejl1bHowbTJHdWhLMEJlQTloWjRsUzEtVkN0cnJmTENyVjViTnBGQVFJd29tY09VOElPZDdoc0FjcGRHRGx0MnRjTkc3OEZ6MHl5aEpkVjNSQVBU?oc=5",
-      "source": "最新不動産ニュースサイト「R.E.port」",
-      "published": "2026-12-10 18:00",
-      "impact": "詳細は出典で確認してください。"
+      "impact": "成約件数と在庫の変化で、個々の物件価格が下がったことを示すわけではありません。"
     },
     {
       "id": "db4bc54bf43b06131a",
@@ -2662,5 +2650,5 @@
     }
   ],
   "sales": [],
-  "today_count": 11
+  "today_count": 10
 }
