@@ -16,11 +16,34 @@ JST = dt.timezone(dt.timedelta(hours=9))
 NOW = dt.datetime.now(JST)
 PATH = ROOT / 'data/news.json'
 EXCLUDE = re.compile(r'クイズ|占い|ランキング|まとめ|一覧|求人|レディース|ウィメンズ|女性限定|婦人服|写真\d+/\d+', re.I)
+# Keep category keys stable for existing saved/archived articles.
 LANES = [
-    ('金融市場', '', '(日銀 OR FRB OR 金利 OR 株式市場 OR 債券市場) (site:reuters.com OR site:nikkei.com OR site:boj.or.jp) when:3d', 2, ''),
-    ('世界情勢', '', '(国際情勢 OR 世界経済 OR 外交 OR ウクライナ OR 気候会議) (site:reuters.com OR site:nhk.or.jp) when:3d', 2, ''),
-    ('不動産', '', '(住宅 OR マンション OR 再開発 OR 地価) site:re-port.net when:5d', 3, ''),
+    ('金融市場', [
+        '(企業物価 OR 物価 OR 賃上げ OR 米価 OR 景気 OR GDP OR 日銀 OR 為替介入 OR 長期金利)',
+        '(予算案 OR 税制改正 OR 消費税 OR 社会保障 OR 経済対策 OR 閣議決定 OR 国会 OR 半導体)',
+    ], 'site:reuters.com OR site:nikkei.com OR site:nhk.or.jp OR site:boj.or.jp', 3, 3),
+    ('世界情勢', [
+        '(首脳会談 OR 外交 OR 選挙 OR 停戦 OR 国連 OR NATO OR G20 OR EU)',
+        '(関税 OR 貿易 OR 世界経済 OR IMF OR FRB OR ECB OR 国際協定 OR 経済制裁)',
+    ], 'site:reuters.com OR site:nhk.or.jp OR site:nikkei.com', 3, 3),
+    ('不動産', [
+        '(住宅 OR マンション OR 地価 OR 再開発 OR 賃料)',
+    ], 'site:re-port.net', 1, 5),
 ]
+RSS_TOPICS = {
+    '金融市場': r'日銀|日本銀行|株価|株式|金利|為替|円相場|円安|円高|債券|国債|物価|インフレ|米価|コメ価格|賃上げ|春闘|賃金|景気|経済対策|GDP|税制|減税|増税|消費税|国会|衆院|参院|予算|与党|内閣|閣議|社会保障|半導体|設備投資|個人消費',
+    '世界情勢': r'外交|首脳|会談|選挙|国連|国際協定|関税|貿易|停戦|外交交渉|経済制裁|NATO|G20|G7|EU|IMF|FRB|FOMC|ECB|世界経済|米中|中東',
+    '不動産': r'住宅|マンション|賃貸|家賃|地価|再開発|不動産|賃料|戸建|オフィス',
+}
+DOMESTIC_ANCHOR = r'日本(?!経済新聞)|国内|日銀|円相場|円安|円高|介入|財務相|日米|賃上げ|国会|衆院|参院|税制改正|閣議'
+FOREIGN_ANCHOR = r'米(?:国|中|政権|連邦|財務|大統領|株|経済|金利)|FRB|FOMC|欧州|独仏|ECB|中国|英国|韓国|台湾|豪州|アジア|ロシア|ウクライナ|中東|EU|IMF|NATO|トランプ'
+PROPERTY_PRIORITY = (
+    ('housing-market', r'住宅価格|マンション.*(?:価格|成約|取引|発売)|成約件数|住宅着工'),
+    ('land-prices', r'地価|地価公示'),
+    ('housing-policy', r'住宅.*(?:補助|支援|政策|税制)|住宅ローン減税|マンション管理.*(?:法|制度)'),
+    ('housing-rent', r'賃貸.*(?:賃料|家賃)|家賃'),
+    ('local-redevelopment', r'(?:神奈川|横浜|川崎|横須賀|首都圏).*(?:再開発|住宅整備)'),
+)
 
 def get(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 MorningNewsReader/2.0'})
@@ -135,26 +158,26 @@ def article_summary(article, excerpt):
     if not article['summary']:
         article['summary'] = '商品の詳細は元記事をご覧ください。'
 
-def parse(item, category, pattern):
+def parse(item, category):
     title = html.unescape(item.findtext('title') or '').strip()
     link = (item.findtext('link') or '').strip()
     source = item.find('source')
     publisher = source.text.strip() if source is not None and source.text else 'Google News RSS'
     if not title or not link or EXCLUDE.search(title):
         return None
-    topic = title.rsplit(' - ', 1)[0]
-    required = {
-        '金融市場': r'株|金利|銀行|為替|円相場|FRB|日銀|債券|市場|インフレ|投資',
-        '世界情勢': r'戦争|外交|政府|首脳|国連|気候|COP|ウクライナ|ロシア|イラン|紛争|安全保障',
-        '不動産': r'住宅|マンション|賃貸|地価|再開発|オフィス|用地|戸建|物流施設',
-    }
-    if category in required and not re.search(required[category], topic, re.I):
+    topic = headline(title, publisher)
+    norm = normalize(topic)
+    if not re.search(RSS_TOPICS[category], norm, re.I):
         return None
-    if category == '世界情勢' and re.search(r'スポーツ|Ｗ杯|W杯|サッカー|スキー', topic, re.I):
+    if category == '金融市場' and (
+            re.search(r'適時開示|日経会社情報|(?:県|市|町|村)議会|(?:県|市|町|村)長選|^[^、]{1,12}(?:県|市|町|村)[、,].{0,20}予算', norm)
+            or (re.search(FOREIGN_ANCHOR, norm, re.I) and not re.search(DOMESTIC_ANCHOR, norm))):
+        return None
+    if category == '世界情勢' and (re.search(r'スポーツ|W杯|サッカー|スキー', norm, re.I) or re.search(r'知事選|市長選|県議選|都議選|市議選|(?:県|市|町|村)議会', norm) or rss_event(norm) == 'jp-fx-intervention'):
         return None
     allowed = {
-        '金融市場': ('Reuters', 'ロイター', '日本経済新聞', '日本銀行'),
-        '世界情勢': ('Reuters', 'ロイター', 'NHK'),
+        '金融市場': ('Reuters', 'ロイター', '日本経済新聞', '日本銀行', 'NHK'),
+        '世界情勢': ('Reuters', 'ロイター', 'NHK', '日本経済新聞'),
         '不動産': ('R.E.port', '不動産流通研究所'),
     }
     if category in allowed and not any(name.lower() in publisher.lower() for name in allowed[category]):
@@ -177,12 +200,12 @@ def parse(item, category, pattern):
 
 
 FASHION_LANES = [
-    ('靴', 2, r'スニーカー|シューズ|靴|ローファー|ブーツ|サンダル|モックシューズ|オールスター|\bSneakers?\b'),
+    ('靴', 1, r'スニーカー|シューズ|靴|ローファー|ブーツ|サンダル|モックシューズ|オールスター|\bSneakers?\b'),
     ('小物', 1, r'バッグ|財布|ウォレット|腕時計|帽子|キャップ|ニット帽|ビーニー|Beanie|眼鏡|サングラス|アイウェア|ネックレス|指輪'),
     ('服', 1, r'ジャケット|ニット|スウェット|シャツ|コート|パンツ|ジーンズ|フーディー|Tシャツ')]
 FASHION_PROFILE = re.compile(r'香水|パフューム|フレグランス|コスメ|インタビュー|愛用品|私物|着こなし|スナップ|ピックアップトラック|ランドローバー|自動車|バイク|映画', re.I)
 FASHION_GENERIC_PRODUCT = re.compile(r'アイテム|ラインアップ|コレクション|ラインナップ|新作|別注|新色', re.I)
-FASHION_RELEASE = re.compile(r'発売|販売|新作|新登場|登場|新色|コラボ|別注|ローンチ|限定|再販|値下げ|セール', re.I)
+FASHION_RELEASE = re.compile(r'発売|販売|新作|新登場|登場|新色|コラボ|別注|ローンチ|限定|再販|値下げ|セール|ドロップ|リリース', re.I)
 
 def fashion_lane(article):
     title = article['title']
@@ -224,6 +247,71 @@ def fashion_release_key(article):
             return key
     return None
 
+def normalize(text):
+    return ' '.join(unicodedata.normalize('NFKC', text).casefold().split())
+
+def headline(title, publisher):
+    suffix = ' - ' + publisher
+    return title[:-len(suffix)] if title.casefold().endswith(suffix.casefold()) else title
+
+def rss_event(title):
+    # Narrow recurring headline families, not broad topics like "rates".
+    if re.search(r'為替介入|円買い介入|円売り介入|(?:円安|円相場).{0,30}介入|(?:円安|為替).{0,25}(?:けん制|警告)', title):
+        return 'jp-fx-intervention'
+    if (re.search(r'^債券(?:寄り付き|引け|前引け)', title)
+            or (re.search(r'長期金利.{0,15}(?:%|割れ|上昇|低下|上回|下回)', title)
+                and (re.search(r'国内|日本', title) or not re.search(FOREIGN_ANCHOR, title, re.I)))):
+        return 'jp-bond-session'
+    if '企業物価' in title:
+        return 'jp-producer-prices'
+    if re.search(r'(?:米中|中国).{0,35}(?:貿易休戦|関税休戦)|(?:貿易休戦|関税休戦).{0,35}中国', title):
+        return 'us-china-trade-truce'
+    return None
+
+def property_topic(title):
+    return next((tag for tag, pattern in PROPERTY_PRIORITY if re.search(pattern, title)), None)
+
+def rss_priority(category, title):
+    if category == '金融市場':
+        if re.search(r'quick調査|市場予想|円相場動向|寄り付き|大引け', title, re.I):
+            return 0
+        return 2 if re.search(r'企業物価|消費者物価|GDP|賃上げ|賃金|税制|減税|消費税|社会保障|予算|経済対策|閣議|日銀.{0,14}(?:決定|会合|政策)|衆院|参院', title, re.I) else int(rss_event(title) != 'jp-bond-session')
+    if category == '世界情勢':
+        return int(bool(re.search(r'首脳|関税|貿易|停戦|国際協定|IMF|FOMC|選挙|経済制裁|ECB|G20|NATO', title, re.I)))
+    return int(property_topic(title) is not None)
+
+def select_rss(category, candidates, quota, seen_ids, seen_titles, seen_urls, seen_events):
+    def title_of(a):
+        return normalize(headline(a['title'], a['source']))
+    def rank(a):
+        age = NOW - dt.datetime.fromisoformat(a['published']).replace(tzinfo=JST)
+        return (age < dt.timedelta(hours=36), rss_priority(category, title_of(a)), a['published'])
+
+    selected = []
+    property_seen = set()
+    for article in sorted(candidates, key=rank, reverse=True):
+        title = title_of(article)
+        key = re.sub(r'[\W_]+', '', title)
+        event = rss_event(title)
+        link = article['url'].rstrip('/')
+        if article['id'] in seen_ids or key in seen_titles or link in seen_urls or (event and event in seen_events):
+            continue
+        if category == '不動産':
+            topic = property_topic(title)
+            # A second card must be recent, high-value, and not the same housing angle.
+            if len(selected) >= quota and (rank(article)[0:2] != (True, 1) or topic in property_seen):
+                continue
+            property_seen.add(topic)
+        selected.append(article)
+        seen_ids.add(article['id'])
+        seen_titles.add(key)
+        seen_urls.add(link)
+        if event:
+            seen_events.add(event)
+        if len(selected) >= quota + (category == '不動産'):
+            break
+    return selected
+
 try:
     old = json.loads(PATH.read_text(encoding='utf-8')).get('articles', [])
 except (FileNotFoundError, ValueError):
@@ -255,33 +343,34 @@ for lane, quota, _ in FASHION_LANES:
         count += 1
         if count >= quota:
             break
-def rss_story_key(article):
-    def normalize(text):
-        return ' '.join(unicodedata.normalize('NFKC', text).casefold().split())
-
-    # Google RSS may wrap the same publisher headline in multiple redirect URLs.
-    return article['category'], normalize(article['source']), normalize(article['title'])
-
-
-seen_rss = set()
-for category, lane, query, quota, pattern in LANES:
-    try:
-        candidates = [parse(item, category, pattern) for item in feed(query)]
-    except Exception as exc:
-        print(f'Feed error {category}/{lane}: {exc}')
+# Take three fashion cards at most. If a slot is missing, use a different qualifying
+# release (footwear first) rather than a repeat or a story outside the scope.
+for article in sorted(fashion, key=lambda a: fashion_lane(a) != '靴'):
+    if len(new) >= 3:
+        break
+    release = fashion_release_key(article)
+    if (not fashion_lane(article) or release in seen_fashion_releases or article['id'] in seen
+            or article['url'].rstrip('/') in seen_fashion_urls):
         continue
-    candidates = sorted((a for a in candidates if a), key=lambda a: a['published'], reverse=True)
-    count = 0
-    for article in candidates:
-        key = rss_story_key(article)
-        if article['id'] in seen or key in seen_rss:
-            continue
-        new.append(article)
-        seen.add(article['id'])
-        seen_rss.add(key)
-        count += 1
-        if count >= quota:
-            break
+    excerpt = article.get('_display_summary', article.get('_details', article['summary']))
+    article = {key: value for key, value in article.items() if key not in ('_details', '_display_summary')}
+    article_summary(article, excerpt)
+    new.append(article)
+    seen.add(article['id'])
+    seen_fashion_urls.add(article['url'].rstrip('/'))
+    if release:
+        seen_fashion_releases.add(release)
+
+seen_titles, seen_urls, seen_events = set(), set(), set()
+for category, queries, domains, quota, days in LANES:
+    candidates = []
+    for terms in queries:
+        try:
+            query = f'{terms} ({domains}) when:{days}d'
+            candidates.extend(a for item in feed(query) if (a := parse(item, category)))
+        except Exception as exc:
+            print(f'Feed error {category}/{terms}: {exc}')
+    new.extend(select_rss(category, candidates, quota, seen, seen_titles, seen_urls, seen_events))
 
 cutoff = (NOW.date() - dt.timedelta(days=60)).isoformat()
 articles = new + [a for a in old if cutoff <= a.get('date', '') < NOW.date().isoformat()]
