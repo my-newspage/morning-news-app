@@ -280,6 +280,13 @@ def rss_priority(category, title):
         return int(bool(re.search(r'首脳|関税|貿易|停戦|国際協定|IMF|FOMC|選挙|経済制裁|ECB|G20|NATO', title, re.I)))
     return int(property_topic(title) is not None)
 
+def rss_url_key(url):
+    parts = urllib.parse.urlsplit(url)
+    path = parts.path.rstrip('/')
+    # RSS article tokens identify the story; redirect flags are not identity.
+    query = '' if parts.hostname == 'news.google.com' and path.startswith('/rss/articles/') else parts.query
+    return urllib.parse.urlunsplit((parts.scheme, parts.netloc, path, query, ''))
+
 def select_rss(category, candidates, quota, seen_ids, seen_titles, seen_urls, seen_events):
     def title_of(a):
         return normalize(headline(a['title'], a['source']))
@@ -293,7 +300,7 @@ def select_rss(category, candidates, quota, seen_ids, seen_titles, seen_urls, se
         title = title_of(article)
         key = re.sub(r'[\W_]+', '', title)
         event = rss_event(title)
-        link = article['url'].rstrip('/')
+        link = rss_url_key(article['url'])
         if article['id'] in seen_ids or key in seen_titles or link in seen_urls or (event and event in seen_events):
             continue
         if category == '不動産':
@@ -361,7 +368,11 @@ for article in sorted(fashion, key=lambda a: fashion_lane(a) != '靴'):
     if release:
         seen_fashion_releases.add(release)
 
-seen_titles, seen_urls, seen_events = set(), set(), set()
+seen_titles, seen_events = set(), set()
+# The same publisher URL can get a new RSS headline (and hence a new ID).
+seen_urls = {rss_url_key(a['url']) for a in old
+             if a.get('date') != NOW.date().isoformat()
+             and a.get('category') != 'ファッション' and a.get('url')}
 for category, queries, domains, quota, days in LANES:
     candidates = []
     for terms in queries:
