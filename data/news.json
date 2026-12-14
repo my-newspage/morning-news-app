@@ -1,6 +1,119 @@
 {
-  "updated_at": "2026-12-13 09:14",
+  "updated_at": "2026-12-14 09:43",
   "articles": [
+    {
+      "id": "c12aae30d3871f74b9",
+      "date": "2026-12-14",
+      "category": "ファッション",
+      "title": "冬の街で履く、大人顔のチャッカブーツ。カナダのセレクトショップ・ヘイブンとリーガル シュー&カンパニーがコラボ。",
+      "summary": "先日、20周年を迎えたカナダ発のセレクトショップ「ヘイブン（HAVEN）」。ドメスティックブランドも多く取り扱っていて、日本のファッション好きにもよく知られているお店です。そんな「ヘイブン」と〈リーガル シュー&カンパニー（REGAL Shoe & Co.）〉がコラボレーション。クラシックで大人顔の、チャッカブーツを発売します。",
+      "url": "https://www.houyhnhnm.jp/news/1196011/",
+      "image": "https://www.houyhnhnm.jp/wp-content/uploads/2026/12/2.jpg",
+      "source": "HOUYHNHNM",
+      "published": "2026-12-10 14:25",
+      "impact": "価格・発売日・在庫は元記事とブランド公式情報で確認してください。"
+    },
+    {
+      "id": "1205790d60fca4eb66",
+      "date": "2026-12-14",
+      "category": "ファッション",
+      "title": "アンテプリマがマイメロディ＆マイスウィートピアノとコラボ　ワイヤーバッグ全3型",
+      "summary": "「アンテプリマ（ANTEPRIMA）」が、サンリオキャラクターからマイメロディとマイスウィートピアノとのコラボレーションコレクションを2027年1月6日に発売する。全国のアンテプリマ／ワイヤーバッグショップと公式オンラインストアで取り扱う。",
+      "url": "https://www.fashionsnap.com/article/2026-12-13/anteprima-mymelody/",
+      "image": "https://fashionsnap-assets.com/asset/format=auto,fit=crop,width=300,height=300/article/images/2026/12/3bffeb14-9c0f-42ad-80fc-9be8b6d93f15.jpg",
+      "source": "FASHIONSNAP",
+      "published": "2026-12-13 09:00",
+      "impact": "価格・発売日・在庫は元記事とブランド公式情報で確認してください。"
+    },
+    {
+      "id": "711b67c4cee23dc5c2",
+      "date": "2026-12-14",
+      "category": "ファッション",
+      "title": "Kith Treats for M&M’S®のアパレルコレクションが12月19日に発売",
+      "summary": "Kith TreatsとM&M’S®のコラボレーションによって誕生したカプセルコレクションが 12月19日（土） に発売される。 ホリデーシーズンを祝した本コレクションでは、M&M’S®を象徴するキャラクターやキャンディモチーフをKithならではの視点で再解釈。",
+      "url": "https://mastered.jp/news/kithreats-for-mms-20261219/",
+      "image": "https://cdn.mastered.jp/wp-content/uploads/2026/12/11233929/kitfhefawmfcasdcnsamocodsa-1.jpg",
+      "source": "Mastered",
+      "published": "2026-12-12 11:42",
+      "impact": "価格・発売日・在庫は元記事とブランド公式情報で確認してください。"
+    },
+    {
+      "id": "d1c082495827b27e08",
+      "date": "2026-12-14",
+      "category": "金融市場",
+      "title": "食料品の消費税率1%法案14日採決 与党・保守「逆転可決」狙う - 日本経済新聞",
+      "summary": "食料品の消費税率1%法案14日採決 与党・保守「逆転可決」狙う 日本経済新聞",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9TZnRVUV9HWU1vOWpUWnNXNHB2ZGFQNXNjekhqaVF3R3N3OGk4LWUyLWV2Wnc4YnhLdXdKbHZIcFozakFONVhqOHYzdV9wTllSOWJMRDRuX3dIV3BoTUNxVUF2VHZTM0NFV0FuNg?oc=5",
+      "source": "日本経済新聞",
+      "published": "2026-12-14 05:00",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "2643e5c9df0796fc89",
+      "date": "2026-12-14",
+      "category": "金融市場",
+      "title": "コース料理9000円安く、高級店が重ねた小さな工夫 消費税減税も意識 - 日本経済新聞",
+      "summary": "コース料理9000円安く、高級店が重ねた小さな工夫 消費税減税も意識 日本経済新聞",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE01UzkwM2h4SXpFN085OVFwcWxoLU0zVVNlVlY1Q2ZBbW1SU1hQYzRqZDE2b2JTZGo0NmxOY0hfeExKa0NTMDRZQ1JDd2RkWXhjNjZzZVBMWmdzemNxbnlZYzZ5Q0NmQUZYb3RPTw?oc=5",
+      "source": "日本経済新聞",
+      "published": "2026-12-13 05:00",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "5041147fc4658b6924",
+      "date": "2026-12-14",
+      "category": "金融市場",
+      "title": "大企業製造業の景況感、7四半期連続改善 日銀12月短観 - 日本経済新聞",
+      "summary": "大企業製造業の景況感、7四半期連続改善 日銀12月短観 日本経済新聞",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8xVkdQYWVsbXozWnVMSVlETTg5OVl0aExwcGtvelNiTWI0ZlI1NUZOY1FYektIS1dJcmRpVnBKTHhhUGF5dE9xRjFBd0JESnVfc2Z5SVFQb3FxN2trNy0tdlQwZmFNT3ZDMkZ3Ug?oc=5",
+      "source": "日本経済新聞",
+      "published": "2026-12-14 08:54",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "9de2c0ef5c3a795117",
+      "date": "2026-12-14",
+      "category": "世界情勢",
+      "title": "米中、建前の融和と水面下の攻防 今年4度目首脳会談を現地速報解説 - 日本経済新聞",
+      "summary": "米中、建前の融和と水面下の攻防 今年4度目首脳会談を現地速報解説 日本経済新聞",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5SQ0VqTVRuQkl4X3NkWEJzcHpBQ1R4Y2xnWDdCN3lJM2I4all1aWdoNlFGNDd3akd5TENSY2xuaDEwaGxUeTVrYnlqeEhDcHE0UWYzeGhFZ0NZdw?oc=5",
+      "source": "日本経済新聞",
+      "published": "2026-12-14 06:38",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "a1aba16a255e9ca12b",
+      "date": "2026-12-14",
+      "category": "世界情勢",
+      "title": "G20首脳「トランプ後の米国」見極め レームダックに期待と懸念交錯 - 日本経済新聞",
+      "summary": "G20首脳「トランプ後の米国」見極め レームダックに期待と懸念交錯 日本経済新聞",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5fYnZXUHRTdzFXLVBoLUM4U1dlWTJnYjRyd2cwWHRoSVRSMTFlWWxON3pTekpHSElSNmRjLTdvRnRCX2JiTkxQbEYxbUJQQW1md3drNzg4X2NSY1ZCWUZrYTZwUWNpVUJCcjd1Sw?oc=5",
+      "source": "日本経済新聞",
+      "published": "2026-12-14 05:00",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "a5fb8c62a0984c5870",
+      "date": "2026-12-14",
+      "category": "世界情勢",
+      "title": "ECB12月会合、2.75%に利上げへ エネルギー高でインフレ上振れ警戒 - 日本経済新聞",
+      "summary": "ECB12月会合、2.75%に利上げへ エネルギー高でインフレ上振れ警戒 日本経済新聞",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1yUm5lTmpCRXJJc29xcDdmVnM2Q2Y4U1VEUjF2RHdiSy1sYzlIRTROYXR1c1haancxQVVnM3BROUlWeUlzbXBqeTNYeGQzOEZOY0o2RU4tYTk0Si00T0htQUpxa1NiVWwtTUhUZw?oc=5",
+      "source": "日本経済新聞",
+      "published": "2026-12-14 05:00",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "92079d94e244ac25ec",
+      "date": "2026-12-14",
+      "category": "不動産",
+      "title": "8月の不動産価格指数、住宅総合は前月比1.9％減 - 最新不動産ニュースサイト「R.E.port」",
+      "summary": "8月の不動産価格指数、住宅総合は前月比1.9％減 最新不動産ニュースサイト「R.E.port」",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBNODVlVjRrZWlRSlhaVXA1RVdDNzNBcklacUFKRE1peE1NS2FlUVRtcV9IZlEzZ25SRUZKNjRydGNvNG54bzByYzB2Q1lRdlh5RF91aVpJMFJzZW9n0gFiQVVfeXFMUDhMeFcxWV8ydDBBNmdPVmx0ZWVNYV8wTlctM0ZSTVI5ZGp0RGZLUUtTcnVKWnRLMDA1REdublNuSHFoeTdBRXcyMmw2N0NZbm9KREx6eU9DOVlZNnRaOURtRFE?oc=5",
+      "source": "最新不動産ニュースサイト「R.E.port」",
+      "published": "2026-12-11 20:31",
+      "impact": "詳細は出典で確認してください。"
+    },
     {
       "id": "5e2eeef6c9a20b5f26",
       "date": "2026-12-13",
