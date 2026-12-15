@@ -31,6 +31,7 @@ LANES = [
     ], 'site:re-port.net', 1, 5),
 ]
 RSS_TOPICS = {
+    '重大ニュース': r'(?:地震|津波|洪水|豪雨|台風|山火事|噴火|崩落|列車事故|航空機事故|墜落|爆発|大規模停電|武力衝突|侵攻|空爆|クーデター|非常事態)',
     '金融市場': r'日銀|日本銀行|株価|株式|金利|為替|円相場|円安|円高|債券|国債|物価|インフレ|米価|コメ価格|賃上げ|春闘|賃金|景気|経済対策|GDP|税制|減税|増税|消費税|国会|衆院|参院|予算|与党|内閣|閣議|社会保障|半導体|設備投資|個人消費',
     '世界情勢': r'外交|首脳|会談|選挙|国連|国際協定|関税|貿易|停戦|外交交渉|経済制裁|NATO|G20|G7|EU|IMF|FRB|FOMC|ECB|世界経済|米中|中東',
     '不動産': r'住宅|マンション|賃貸|家賃|地価|再開発|不動産|賃料|戸建|オフィス',
@@ -175,7 +176,10 @@ def parse(item, category):
         return None
     if category == '世界情勢' and (re.search(r'スポーツ|W杯|サッカー|スキー', norm, re.I) or re.search(r'知事選|市長選|県議選|都議選|市議選|(?:県|市|町|村)議会', norm) or rss_event(norm) == 'jp-fx-intervention'):
         return None
+    if category == '重大ニュース' and (not re.search(r'(?:死亡|死者|犠牲|行方不明|負傷|被害|避難|マグニチュード|震度[５６７567]|大規模|壊滅|緊急|発生|警報|侵攻|空爆|クーデター|非常事態)', norm, re.I) or re.search(r'訓練|想定|過去の|周年|映画|ドラマ|備え|予測', norm)):
+        return None
     allowed = {
+        '重大ニュース': ('Reuters', 'ロイター', 'NHK', '日本経済新聞', '共同通信', 'BBC', '時事通信'),
         '金融市場': ('Reuters', 'ロイター', '日本経済新聞', '日本銀行', 'NHK'),
         '世界情勢': ('Reuters', 'ロイター', 'NHK', '日本経済新聞'),
         '不動産': ('R.E.port', '不動産流通研究所'),
@@ -382,6 +386,25 @@ for category, queries, domains, quota, days in LANES:
         except Exception as exc:
             print(f'Feed error {category}/{terms}: {exc}')
     new.extend(select_rss(category, candidates, quota, seen, seen_titles, seen_urls, seen_events))
+
+# Independently collect major events before applying the daily cap.
+major = []
+for terms in ['(地震 OR 津波 OR 洪水 OR 豪雨 OR 台風 OR 山火事 OR 噴火)', '(墜落 OR 列車事故 OR 爆発 OR 大規模停電 OR 侵攻 OR 空爆 OR クーデター OR 非常事態)']:
+    try:
+        query = f'{terms} (site:nhk.or.jp OR site:reuters.com OR site:nikkei.com OR site:kyodonews.jp OR site:bbc.com OR site:jiji.com OR site:47news.jp) when:2d'
+        major.extend(a for item in feed(query) if (a := parse(item, '重大ニュース')))
+    except Exception as exc:
+        print(f'Major news feed error: {exc}')
+priority = select_rss('重大ニュース', major, 2, seen, seen_titles, seen_urls, seen_events)
+new = priority + new
+while len(new) > 10:
+    # Preserve at least one item in each regular category when possible.
+    counts = {c: sum(a['category'] == c for a in new) for c in ('ファッション', '金融市場', '世界情勢', '不動産')}
+    removable = [i for i, a in enumerate(new) if counts.get(a['category'], 0) > 1]
+    if not removable:
+        break
+    i = max(removable, key=lambda i: (counts[new[i]['category']], i))
+    new.pop(i)
 
 cutoff = (NOW.date() - dt.timedelta(days=60)).isoformat()
 articles = new + [a for a in old if cutoff <= a.get('date', '') < NOW.date().isoformat()]
