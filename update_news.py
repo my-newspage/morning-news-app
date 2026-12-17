@@ -159,6 +159,29 @@ def article_summary(article, excerpt):
     if not article['summary']:
         article['summary'] = '商品の詳細は元記事をご覧ください。'
 
+# Verified original publication date for a resurfaced Jiji wire article.
+KNOWN_MAJOR_ARTICLE_DATES = {
+    "/rss/articles/CBMiXkFVX3lxTFBlNkRIM3NhZ1BLWlRrdG9vLUJnSUhDYWpHd0R3cVNPWnRHTS1KeVRSOWczaDl3S0VBZjN3ZjFaMmtvVjhFM2dYR2w0bXlkZkJFVGs0NC1DVXcxREswemc": dt.date(2026, 8, 5),
+}
+
+def major_publisher_date(link, title, publisher):
+    parts = urllib.parse.urlsplit(link)
+    host = (parts.hostname or '').lower()
+    if host == 'news.google.com' and parts.path in KNOWN_MAJOR_ARTICLE_DATES:
+        return KNOWN_MAJOR_ARTICLE_DATES[parts.path]
+    if '時事通信' in publisher and re.fullmatch(r'台風接近熊本に警戒呼び掛け熊本震度7',
+                                           re.sub(r'[\W_]+', '', normalize(title))):
+        return dt.date(2026, 8, 5)
+    # Use a dated publisher article, not the date of the event it reports.
+    if host == 'reuters.com' or host.endswith('.reuters.com'):
+        match = re.search(r'-(\d{4}-\d{2}-\d{2})/?$', parts.path)
+        if match:
+            try:
+                return dt.date.fromisoformat(match.group(1))
+            except ValueError:
+                pass
+    return None
+
 def parse(item, category):
     title = html.unescape(item.findtext('title') or '').strip()
     link = (item.findtext('link') or '').strip()
@@ -192,6 +215,10 @@ def parse(item, category):
         return None
     if published > NOW + dt.timedelta(hours=1) or NOW - published > dt.timedelta(days=7):
         return None
+    if category == '重大ニュース':
+        source_date = major_publisher_date(link, topic, publisher)
+        if source_date is not None and not -1 <= (NOW.date() - source_date).days <= 7:
+            return None
     description = html.unescape(re.sub('<[^>]+>', ' ', item.findtext('description') or ''))
     summary = re.sub(r'\s+', ' ', description).strip()[:260] or '見出しと出典を確認してください。'
     return {
