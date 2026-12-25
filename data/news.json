@@ -1,6 +1,119 @@
 {
-  "updated_at": "2026-12-24 11:39",
+  "updated_at": "2026-12-25 10:49",
   "articles": [
+    {
+      "id": "3d647d79bac280908b",
+      "date": "2026-12-25",
+      "category": "重大ニュース",
+      "title": "東京23区で震度3の地震 マグニチュード4.3 - 日本経済新聞",
+      "summary": "東京23区で震度3の地震 マグニチュード4.3 日本経済新聞",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9nTzB4c3FRSHlmZU1PVkRLRWkxVFJYTklRTTE5RmRqSjU5bC1LN2xTdy03MThzSGxUYWVSQWYzR3NUNy0wUERnVUo0Ykp3Y0NjdjlpSWlZZHFvS2t0TXZaWDZ4ekUwQmdPUUJGTQ?oc=5",
+      "source": "日本経済新聞",
+      "published": "2026-12-25 08:14",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "695bcc248c588a2aaa",
+      "date": "2026-12-25",
+      "category": "重大ニュース",
+      "title": "熊本地震で被害があった小学校 冬休みの前に校長が話をした - NHKニュース",
+      "summary": "熊本地震で被害があった小学校 冬休みの前に校長が話をした NHKニュース",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1wa19MQ29idmplVllidkRSWHdPUlY1R1V1TnFtc0lBenFjZkREQUw0QWRMNVpqTXUzRDFDM0pyN3RqeHdZeTVyVUhHMHdjYU1vWnRYSFlFY25Mem9tQ09vakZfcGg0T0VodTV0czV4Z0NZMnFINE9DMQ?oc=5",
+      "source": "NHKニュース",
+      "published": "2026-12-24 23:12",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "f68be6c49e8d8b7ddc",
+      "date": "2026-12-25",
+      "category": "ファッション",
+      "title": "Mame KurogouchiとMOONSTARによるコラボレーションスニーカー",
+      "summary": "Mame Kurogouchi（マメ クロゴウチ）とMOONSTAR（ムーンスター）によるコラボレーションスニーカー『Mame Kurogouchi with MOONSTAR』が 12月23日（水） に発売される。",
+      "url": "https://mastered.jp/news/mamekurogouchi-moonstar-20261223/",
+      "image": "https://cdn.mastered.jp/wp-content/uploads/2026/12/18144854/mmmdwnancdwaodsadcsacdsaokcd-9.jpg",
+      "source": "Mastered",
+      "published": "2026-12-18 22:20",
+      "impact": "価格・発売日・在庫は元記事とブランド公式情報で確認してください。"
+    },
+    {
+      "id": "7a35f4761d57821925",
+      "date": "2026-12-25",
+      "category": "ファッション",
+      "title": "BEAMS BOY から “Night Rose” をテーマに ARC'TERYX に別注をかけたコレクションが発売",
+      "summary": "『BEAMS BOY（ビームス ボーイ）』から、カナダ・ノースバンクーバー発のアウトドアブランド〈ARC’TERYX（アークテリクス）〉に別注をかけたコレクション “Night Rose”が発表。全6型からなる日本限定のカプセルコレクションが発売される。",
+      "url": "https://hypebeast.com/jp/2026/12/arcteryx-beams-boy-night-rose-collection-release-date",
+      "image": "https://image-cdn.hypb.st/https%3A%2F%2Fjp.hypebeast.com%2Ffiles%2F2026%2F12%2Farcteryx-beams-boy-night-rose-00.jpg?w=800&cbr=1&q=90&fit=max",
+      "source": "HYPEBEAST Japan",
+      "published": "2026-12-25 09:43",
+      "impact": "価格・発売日・在庫は元記事とブランド公式情報で確認してください。"
+    },
+    {
+      "id": "ebd6897bf45c428cec",
+      "date": "2026-12-25",
+      "category": "ファッション",
+      "title": "Standard Californiaから2027年の初売りアイテムが1月1日より順次リリース",
+      "summary": "Standard California（スタンダード カリフォルニア）から、2027年の初売りアイテムが 1月1日（金） より順次リリースされる。 1月1日、Standard Californiaのオンラインストア限定で登場するのは、撥水性、防風性に優れた上質なナイロンツイルを使用したコーチジャケット。",
+      "url": "https://mastered.jp/news/standardcalifornia-20270101/",
+      "image": "https://cdn.mastered.jp/wp-content/uploads/2026/12/24234758/dsdksmcodsacndsaocodsaocodsa-15.jpg",
+      "source": "Mastered",
+      "published": "2026-12-25 00:48",
+      "impact": "価格・発売日・在庫は元記事とブランド公式情報で確認してください。"
+    },
+    {
+      "id": "37ea10224fd7c05894",
+      "date": "2026-12-25",
+      "category": "金融市場",
+      "title": "東京23区の消費者物価、12月3.1%上昇 25年6月以来の3%台 - 日本経済新聞",
+      "summary": "東京23区の消費者物価、12月3.1%上昇 25年6月以来の3%台 日本経済新聞",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE50TDhRd0VVSEMtNGQ2WjhXWUQ4R0RNMEVHZDhJR3lQSmxFZTBjci1kN1BLUU1LLXpaYnFmSGdDd2RMWnZsRV9mMGFjLXdkdENaUHZUOS1DQmVsdlNxY0V5MUp6NlpKcC1uZGY3Yg?oc=5",
+      "source": "日本経済新聞",
+      "published": "2026-12-25 09:40",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "78a2a9ec6692053a32",
+      "date": "2026-12-25",
+      "category": "金融市場",
+      "title": "2027年度防災庁予算案、2.2倍の479億円 減災技術促進へ補助金新設 - 日本経済新聞",
+      "summary": "2027年度防災庁予算案、2.2倍の479億円 減災技術促進へ補助金新設 日本経済新聞",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB1RnBIY0h2RjMwTzNXM2NPZ1Jic2tyQnlsX3VHTllhZWdjREU4THIyNGVMczQ3T0NqaDFYUDNEdm1vVDE3dG5JdjhXSk5kNjdOSzl5U1lWa25fQUhhWmtWd2x6Y0RTZDB5VzczeA?oc=5",
+      "source": "日本経済新聞",
+      "published": "2026-12-25 09:30",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "291a2a5143aa13c86e",
+      "date": "2026-12-25",
+      "category": "世界情勢",
+      "title": "ＮＹ外為市場＝ドル対ユーロで軟調、米中貿易休戦延長で人民元高 - Reuters",
+      "summary": "ＮＹ外為市場＝ドル対ユーロで軟調、米中貿易休戦延長で人民元高 Reuters",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5ubWNiRTNWSzkzUUxmSkIwdzBWNVhLd3B1Tk1ZNkNMMFAxRGxyMGpEV0VfblZ0R1QxMFV6RGJENUxoUkdmUE12a1VyeUtSR2RlVXFDblYyMDcwUUdlTlRscG9EZjJNNUFMRWhhWkNRbE0yTDBrTEprTDFuNUxLQQ?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-25 07:13",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "609c62fca727d4fc61",
+      "date": "2026-12-25",
+      "category": "世界情勢",
+      "title": "ロシアとウクライナ、クリスマス停戦「おおむね順守」 米国が監視体制 - 日本経済新聞",
+      "summary": "ロシアとウクライナ、クリスマス停戦「おおむね順守」 米国が監視体制 日本経済新聞",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAyOHZncTJZMGpBT193a3BlREVTLVpoOGtobFdPQ19qeUNaeDFLVTJKQU10TUV5elF5ZEt5RHA2MDNLR250UmExTXNlSTVUbmJSMHhOTUt2eUpVSnlKUWlUcUpteDBlZmRTX2hDeA?oc=5",
+      "source": "日本経済新聞",
+      "published": "2026-12-25 00:40",
+      "impact": "詳細は出典で確認してください。"
+    },
+    {
+      "id": "aa7e0174874032306c",
+      "date": "2026-12-25",
+      "category": "不動産",
+      "title": "関電不、新大阪に6店舗目のシェアオフィス - 最新不動産ニュースサイト「R.E.port」",
+      "summary": "関電不、新大阪に6店舗目のシェアオフィス 最新不動産ニュースサイト「R.E.port」",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5uVUptZWhHczBtcl8yTE9nUWxKblZTRnlyVUh5RHpjNzhIVnI4VGN3dlg2Qy1SdVFZV01DdmJadUJJeEllOW9Qd0wtVDVoNkV6YUtnVnRDTDFqMTFV?oc=5",
+      "source": "最新不動産ニュースサイト「R.E.port」",
+      "published": "2026-12-24 18:41",
+      "impact": "詳細は出典で確認してください。"
+    },
     {
       "id": "6af38ee92310040d5f",
       "date": "2026-12-24",
